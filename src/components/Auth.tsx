@@ -4,6 +4,9 @@ import { supabase } from '@/lib/supabase';
 import { Avatar } from './Avatar';
 import { Icon, Logo } from './ui';
 
+// Turn on after enabling the Google provider in Supabase (Authentication > Providers).
+const GOOGLE_ON = process.env.NEXT_PUBLIC_GOOGLE_LOGIN === '1';
+
 export function Welcome({ invited }: { invited: boolean }) {
   const [mode, setMode] = useState<'start' | 'email' | 'code'>('start');
   const [email, setEmail] = useState('');
@@ -93,8 +96,8 @@ export function Welcome({ invited }: { invited: boolean }) {
       </p>
       {err && <p className="error" role="alert">{err}</p>}
       <div className="stack push">
-        <button type="button" className="btn btn-outline" onClick={google}><Icon.Google />המשך עם Google</button>
-        <button type="button" className="btn btn-dark" onClick={() => setMode('email')}>כניסה עם אימייל</button>
+        {GOOGLE_ON && <button type="button" className="btn btn-outline" onClick={google}><Icon.Google />המשך עם Google</button>}
+        <button type="button" className={GOOGLE_ON ? 'btn btn-dark' : 'btn btn-primary'} onClick={() => setMode('email')}>כניסה עם אימייל</button>
       </div>
     </div>
   );
