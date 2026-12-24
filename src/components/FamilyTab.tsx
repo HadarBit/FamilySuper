@@ -20,15 +20,25 @@ export function FamilyTab({ ctx }: { ctx: Ctx }) {
     setBusy(false);
   }
 
+  async function copy() {
+    if (!link) return;
+    try { await navigator.clipboard.writeText(link); }
+    catch {
+      // Older browsers: select a hidden field and copy from it.
+      const t = document.createElement('textarea');
+      t.value = link; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    setCopied(true); setTimeout(() => setCopied(false), 2000);
+  }
+
   async function share() {
     if (!link) return;
     const text = `הצטרפו לרשימת הקניות של ${ctx.household.name}`;
-    if (navigator.share) {
-      try { await navigator.share({ title: 'סל', text, url: link }); return; } catch { /* closed */ }
-    }
-    await navigator.clipboard.writeText(link);
-    setCopied(true); setTimeout(() => setCopied(false), 2000);
+    try { await navigator.share({ title: 'סל', text, url: link }); } catch { /* closed */ }
   }
+
+  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   async function act(fn: () => Promise<void>, ok: string) {
     setPick(null);
@@ -46,7 +56,12 @@ export function FamilyTab({ ctx }: { ctx: Ctx }) {
             <>
               <div className="link-box">
                 <span>{link.replace(/^https?:\/\//, '')}</span>
-                <button type="button" className="btn btn-primary btn-sm" onClick={share}>{copied ? 'הועתק' : 'שיתוף'}</button>
+              </div>
+              <div className="row">
+                <button type="button" className="btn btn-outline btn-sm" style={{ flex: 1 }} onClick={copy} aria-live="polite">{copied ? 'הועתק ✓' : 'העתקת הקישור'}</button>
+                <a className="btn btn-outline btn-sm" style={{ flex: 1, textDecoration: 'none' }} target="_blank" rel="noopener noreferrer"
+                  href={'https://wa.me/?text=' + encodeURIComponent(`הצטרפו לרשימת הקניות של ${ctx.household.name}: ${link}`)}>וואטסאפ</a>
+                {canShare && <button type="button" className="btn btn-primary btn-sm" style={{ flex: 1 }} onClick={share}>שיתוף</button>}
               </div>
               <span className="small" style={{ fontSize: 12 }}>בתוקף 7 ימים · אפשר ליצור קישור חדש בכל רגע</span>
             </>

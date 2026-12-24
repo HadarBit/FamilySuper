@@ -69,6 +69,9 @@ test('E2E-4 admin creates an invite link', async () => {
   const box = admin.locator('.link-box span');
   await expect(box).toContainText('/join/');
   inviteLink = 'http://' + (await box.textContent())!.trim();
+  await admin.getByRole('button', { name: 'העתקת הקישור' }).click();
+  await expect(admin.getByRole('button', { name: 'הועתק ✓' })).toBeVisible();
+  await expect(admin.getByRole('link', { name: 'וואטסאפ' })).toHaveAttribute('href', /wa\.me\/\?text=.*join/);
   await shot(admin, '04-family');
   await admin.getByRole('button', { name: 'הרשימה' }).click();
 });
