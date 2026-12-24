@@ -1,0 +1,3 @@
+Animal avatars are Noto Emoji images by Google (https://github.com/googlefonts/noto-emoji),
+used under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Copyright 2013 Google LLC. Files unchanged, renamed by animal.

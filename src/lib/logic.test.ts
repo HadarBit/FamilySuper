@@ -171,3 +171,23 @@ describe('LOGIC-9 messages', () => {
     expect(finishSummary(3, 1)).toBe('3 פריטים נקנו. פריט אחד לא היה במדף ונשאר ברשימה.');
   });
 });
+
+describe('LOGIC-10 avatars', () => {
+  it('has 16 animals with unique kinds, Hebrew labels and a picture file each', async () => {
+    const { AVATARS } = await import('./logic');
+    const fs = await import('node:fs');
+    expect(AVATARS).toHaveLength(16);
+    expect(new Set(AVATARS.map((a) => a.kind)).size).toBe(16);
+    for (const a of AVATARS) {
+      expect(a.label).toMatch(/[א-ת]/);
+      expect(fs.existsSync(`public/avatars/${a.kind}.svg`)).toBe(true);
+    }
+  });
+  it('matches the database list of allowed avatars', async () => {
+    const { AVATAR_KINDS } = await import('./logic');
+    const fs = await import('node:fs');
+    const sql = fs.readFileSync('supabase/migrations/20261224000001_more_avatars.sql', 'utf8');
+    const inDb = [...sql.matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
+    expect([...inDb].sort()).toEqual([...AVATAR_KINDS].sort());
+  });
+});

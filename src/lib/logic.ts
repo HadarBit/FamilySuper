@@ -1,18 +1,19 @@
 // Pure logic for Sal. No network, no React: everything here is unit tested.
 
 export type Category = 'veg' | 'bread' | 'dairy' | 'meat' | 'pantry' | 'frozen' | 'clean' | 'other';
-export type AvatarKind = 'fox' | 'cat' | 'dog' | 'bear' | 'panda' | 'frog' | 'bunny' | 'penguin';
+export const AVATAR_KINDS = ['fox', 'cat', 'dog', 'bear', 'panda', 'frog', 'bunny', 'penguin',
+  'koala', 'tiger', 'lion', 'monkey', 'unicorn', 'hamster', 'pig', 'owl'] as const;
+export type AvatarKind = (typeof AVATAR_KINDS)[number];
 
-export const AVATARS: { kind: AvatarKind; label: string; bg: string }[] = [
-  { kind: 'fox', label: 'שועל', bg: '#FFE6D5' },
-  { kind: 'cat', label: 'חתול', bg: '#FFE8D6' },
-  { kind: 'dog', label: 'כלב', bg: '#E5EDFB' },
-  { kind: 'bear', label: 'דוב', bg: '#F2E8DB' },
-  { kind: 'panda', label: 'פנדה', bg: '#E4F3E8' },
-  { kind: 'frog', label: 'צפרדע', bg: '#E2F5D6' },
-  { kind: 'bunny', label: 'ארנב', bg: '#FCE6EF' },
-  { kind: 'penguin', label: 'פינגווין', bg: '#E2EEF9' },
-];
+const AVATAR_INFO: Record<AvatarKind, [string, string]> = {
+  fox: ['שועל', '#FFE6D5'], cat: ['חתול', '#FFE8D6'], dog: ['כלב', '#E5EDFB'], bear: ['דוב', '#F2E8DB'],
+  panda: ['פנדה', '#E4F3E8'], frog: ['צפרדע', '#E2F5D6'], bunny: ['ארנב', '#FCE6EF'], penguin: ['פינגווין', '#E2EEF9'],
+  koala: ['קואלה', '#ECEFF3'], tiger: ['נמר', '#FFF0D9'], lion: ['אריה', '#FFF3D1'], monkey: ['קוף', '#F3E9DF'],
+  unicorn: ['חד־קרן', '#F1E6FB'], hamster: ['אוגר', '#FDEBDD'], pig: ['חזיר', '#FDE4EA'], owl: ['ינשוף', '#EAE6DF'],
+};
+
+export const AVATARS: { kind: AvatarKind; label: string; bg: string }[] =
+  AVATAR_KINDS.map((kind) => ({ kind, label: AVATAR_INFO[kind][0], bg: AVATAR_INFO[kind][1] }));
 
 // Order follows a typical walk through an Israeli supermarket.
 export const CATEGORIES: { id: Category; name: string }[] = [

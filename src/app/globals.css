@@ -46,7 +46,7 @@ h2 { margin: 0; font-size: 22px; font-weight: 700; }
 .input { height: 50px; border-radius: 14px; border: 1px solid var(--line); background: #fff; padding: 0 14px; font-size: 16px; width: 100%; }
 .code-input { letter-spacing: .5em; text-align: center; font-size: 24px; font-weight: 600; direction: ltr; }
 
-.avatar { display: inline-flex; border-radius: 50%; overflow: hidden; flex: none; }
+.avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; flex: none; }
 .avatar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .avatar-pick { border: 2.5px solid transparent; border-radius: 50%; padding: 3px; background: #fff; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; }
 .avatar-pick[aria-checked='true'] { border-color: var(--teal); }
