@@ -11,7 +11,7 @@ export function AvatarPicker({ value, onChange }: { value: string; onChange: (k:
       {AVATARS.map((a) => (
         <button key={a.kind} type="button" role="radio" className="avatar-pick" aria-checked={value === a.kind}
           aria-label={a.label} onClick={() => onChange(a.kind)}>
-          <Avatar kind={a.kind} size={64} />
+          <Avatar kind={a.kind} size={58} />
         </button>
       ))}
     </div>

@@ -169,6 +169,7 @@ describe('LOGIC-9 messages', () => {
     expect(finishSummary(1, 0)).toBe('פריט אחד נקנה. כל הכבוד!');
     expect(finishSummary(5, 2)).toBe('5 פריטים נקנו. 2 לא היו במדף ונשארו ברשימה.');
     expect(finishSummary(3, 1)).toBe('3 פריטים נקנו. פריט אחד לא היה במדף ונשאר ברשימה.');
+    expect(finishSummary(0, 1)).toBe('לא סומן שום פריט כנקנה. פריט אחד לא היה במדף ונשאר ברשימה.');
   });
 });
 

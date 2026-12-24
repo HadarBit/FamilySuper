@@ -51,7 +51,7 @@ function Row({ ctx, item, onPhoto, first }: { ctx: Ctx; item: Item; onPhoto: (ur
       <button type="button" className={'check' + (st === 'bought' ? ' on' : '')} aria-pressed={st === 'bought'}
         aria-label={(st === 'bought' ? 'ביטול סימון: ' : 'סימון שנקנה: ') + item.name}
         onClick={() => ctx.setBought(item, st !== 'bought')}>
-        {st === 'bought' && <Icon.Check />}
+        <span className="ring" aria-hidden="true">{st === 'bought' && <Icon.Check />}</span>
       </button>
       {item.photo_path && (
         photo

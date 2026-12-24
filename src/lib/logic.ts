@@ -185,7 +185,7 @@ export function shopperLine(shoppers: { name: string }[]): string {
 
 export function finishSummary(bought: number, missing: number): string {
   if (bought === 0 && missing === 0) return 'יצאת ממצב קנייה.';
-  const a = bought === 1 ? 'פריט אחד נקנה' : bought + ' פריטים נקנו';
+  const a = bought === 0 ? 'לא סומן שום פריט כנקנה' : bought === 1 ? 'פריט אחד נקנה' : bought + ' פריטים נקנו';
   if (!missing) return a + '. כל הכבוד!';
   const b = missing === 1 ? 'פריט אחד לא היה במדף ונשאר' : missing + ' לא היו במדף ונשארו';
   return a + '. ' + b + ' ברשימה.';
